@@ -1,0 +1,74 @@
+# Omnibook
+
+**Tutti i tuoi account Facebook e Messenger in un'unica app Windows.**
+Una sola finestra, profili isolati.
+
+![Logo Omnibook](docs/concepts/concept-05-logo.png)
+
+Omnibook gestisce **più account Facebook e più account Messenger**
+contemporaneamente, in liste indipendenti: lo stesso account può stare in
+entrambe le liste, con profili separati. Dentro l'app vivono solo le
+interfacce web ufficiali Meta — il pannello Facebook apre
+[facebook.com](https://www.facebook.com/), il pannello Messenger apre la vista
+chat ufficiale [facebook.com/messages](https://www.facebook.com/messages/)
+(messenger.com è stato chiuso da Meta ad aprile 2026). Ogni account ha un
+profilo isolato e persistente, così le sessioni restano collegate senza
+scollegarsi a vicenda.
+
+> Progetto non ufficiale, non affiliato a Meta. Omnibook affianca e organizza
+> le interfacce ufficiali: non le mescola in un'inbox unica e non automatizza
+> nulla.
+
+![Concept: due pannelli](docs/concepts/concept-01-2-pannelli.png)
+
+## Funzioni del prototipo (0.1.0)
+
+- Sidebar con sezioni **Facebook** e **Messenger**, account con nome e colore
+  personalizzabili, badge notifiche/non letti quando il servizio li espone
+  nel titolo della pagina (conteggio da verificare con account reali).
+- Vista a **1, 2 o 4 pannelli** in qualsiasi combinazione: Facebook +
+  Messenger, due Facebook, due Messenger, o misti.
+- **Profili isolati e persistenti**: ogni account ha cookie e sessione propri,
+  salvati solo sul tuo PC. Rimozione account con cancellazione della sessione.
+- Login nelle pagine ufficiali Meta, dentro il pannello dell'account:
+  Omnibook non raccoglie né memorizza password o codici 2FA.
+- Account sospendibili per liberare risorse, sidebar collassabile, ricerca
+  account (Ctrl+K), totale non letti, icona nella tray.
+
+## Limiti onesti
+
+- Solo interfacce web ufficiali affiancate: niente inbox fusa tra account,
+  niente automazioni, scraping o azioni di massa.
+- Facebook può chiedere checkpoint, captcha o 2FA; gli account multipli
+  restano soggetti alle regole Meta. L'app serve per account che gestisci
+  legittimamente.
+- Il pannello Messenger è la vista messaggi di un account Facebook: non
+  esiste un accesso Messenger web senza account Facebook.
+- Badge e chiamate nei pannelli sono da verificare con account reali.
+
+## Sviluppo
+
+Richiede [Node.js](https://nodejs.org/) 18 o superiore.
+
+```bash
+npm install
+npm start        # avvia l'app in sviluppo
+npm run check    # controllo sintassi
+npm run dist     # installer Windows (NSIS) in dist/
+```
+
+L'installer Windows viene costruito anche dalla GitHub Action
+`.github/workflows/build-windows.yml` (avvio manuale o tag `v*`).
+
+## Privacy
+
+Le sessioni degli account restano sul tuo computer, in profili Electron
+separati. Nel repository c'è solo il codice: nessun dato personale, nessuna
+credenziale, nessun tracciamento.
+
+## Stato
+
+Prototipo in costruzione, terza app della famiglia Omni (OmniAI, OmniChat).
+Direzione visiva e specifiche in
+[`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md); concept in
+[`docs/concepts/`](docs/concepts/).
