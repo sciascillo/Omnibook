@@ -22,11 +22,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Generate app icon from SVG
-        shell: bash
-        run: |
-          pip install cairosvg
-          python -c "import cairosvg; cairosvg.svg2png(url='build/icon.svg', write_to='build/icon.png', output_width=512, output_height=512)"
+      # Icona: build/icon.png (512x512) è già nel repository, nessuna
+      # generazione in CI (cairosvg richiede Cairo, assente sul runner Windows).
 
       # Avvio manuale: solo installer scaricabile come artifact.
       - name: Build installer (artifact)
