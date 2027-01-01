@@ -1,10 +1,96 @@
-const { app, BrowserWindow, Tray, Menu, ipcMain, session, shell, nativeImage } = require('electron');
+const { app, BrowserWindow, Tray, Menu, ipcMain, session, shell, nativeImage, dialog } = require('electron');
 const path = require('path');
 
 let mainWindow = null;
 let tray = null;
 let closeToTray = true;
 let totalUnread = 0;
+let manualUpdateCheck = false;
+
+// Aggiornamenti automatici dalle GitHub Release di sciascillo/Omnibook
+// (electron-updater). Attivi solo nell'app installata, mai in sviluppo:
+// controllo all'avvio e ogni 4 ore, download in background, installazione
+// al riavvio o alla chiusura.
+function setupAutoUpdate() {
+  if (!app.isPackaged) return;
+  let autoUpdater;
+  try {
+    ({ autoUpdater } = require('electron-updater'));
+  } catch (_err) {
+    return;
+  }
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+
+  autoUpdater.on('update-available', (info) => {
+    if (manualUpdateCheck) {
+      manualUpdateCheck = false;
+      dialog.showMessageBox({
+        type: 'info',
+        title: 'Omnibook',
+        message: `Aggiornamento ${info.version} disponibile`,
+        detail: 'Lo sto scaricando in background: ti avviso quando è pronto da installare.'
+      });
+    }
+  });
+
+  autoUpdater.on('update-not-available', () => {
+    if (manualUpdateCheck) {
+      manualUpdateCheck = false;
+      dialog.showMessageBox({
+        type: 'info',
+        title: 'Omnibook',
+        message: 'Sei già alla versione più recente',
+        detail: `Versione installata: ${app.getVersion()}`
+      });
+    }
+  });
+
+  autoUpdater.on('update-downloaded', (info) => {
+    dialog.showMessageBox({
+      type: 'info',
+      title: 'Omnibook',
+      message: `Aggiornamento ${info.version} pronto`,
+      detail: 'Riavvia Omnibook per installarlo, oppure verrà installato alla prossima chiusura.',
+      buttons: ['Riavvia ora', 'Più tardi'],
+      defaultId: 0,
+      cancelId: 1
+    }).then(({ response }) => {
+      if (response === 0) {
+        app.isQuitting = true;
+        autoUpdater.quitAndInstall();
+      }
+    });
+  });
+
+  autoUpdater.on('error', () => {
+    // Senza rete o senza release: nessun disturbo, si riprova al prossimo giro.
+    manualUpdateCheck = false;
+  });
+
+  const check = () => autoUpdater.checkForUpdates().catch(() => {});
+  check();
+  setInterval(check, 4 * 60 * 60 * 1000);
+}
+
+function checkForUpdatesManually() {
+  if (!app.isPackaged) {
+    dialog.showMessageBox({
+      type: 'info',
+      title: 'Omnibook',
+      message: 'Aggiornamenti attivi solo nell\'app installata',
+      detail: 'In sviluppo non controllo le release.'
+    });
+    return;
+  }
+  manualUpdateCheck = true;
+  try {
+    const { autoUpdater } = require('electron-updater');
+    autoUpdater.checkForUpdates().catch(() => { manualUpdateCheck = false; });
+  } catch (_err) {
+    manualUpdateCheck = false;
+  }
+}
 
 // Solo le interfacce web ufficiali Meta ospitate nei pannelli.
 const ALLOWED_ORIGINS = ['https://www.facebook.com', 'https://facebook.com'];
@@ -60,6 +146,7 @@ function createTray() {
   tray.setToolTip('Omnibook');
   tray.setContextMenu(Menu.buildFromTemplate([
     { label: 'Apri Omnibook', click: () => showWindow() },
+    { label: 'Controlla aggiornamenti', click: () => checkForUpdatesManually() },
     { type: 'separator' },
     {
       label: 'Esci',
@@ -112,6 +199,7 @@ app.whenReady().then(() => {
 
   createWindow();
   createTray();
+  setupAutoUpdate();
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
