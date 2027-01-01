@@ -19,7 +19,8 @@
       {
         "provider": "github",
         "owner": "sciascillo",
-        "repo": "Omnibook"
+        "repo": "Omnibook",
+        "releaseType": "release"
       }
     ]
   },
