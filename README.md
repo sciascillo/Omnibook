@@ -3,8 +3,6 @@
 **Tutti i tuoi account Facebook e Messenger in un'unica app Windows.**
 Una sola finestra, profili isolati.
 
-![Logo Omnibook](docs/concepts/concept-05-logo.png)
-
 Omnibook gestisce **più account Facebook e più account Messenger**
 contemporaneamente, in liste indipendenti: lo stesso account può stare in
 entrambe le liste, con profili separati. Dentro l'app vivono solo le
@@ -19,7 +17,7 @@ scollegarsi a vicenda.
 > le interfacce ufficiali: non le mescola in un'inbox unica e non automatizza
 > nulla.
 
-![Concept: due pannelli](docs/concepts/concept-01-2-pannelli.png)
+![Screenshot reale del prototipo Omnibook](docs/prototype-screenshot.png)
 
 ## Funzioni del prototipo (0.1.0)
 
@@ -70,5 +68,4 @@ credenziale, nessun tracciamento.
 
 Prototipo in costruzione, terza app della famiglia Omni (OmniAI, OmniChat).
 Direzione visiva e specifiche in
-[`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md); concept in
-[`docs/concepts/`](docs/concepts/).
+[`docs/PROJECT_BRIEF.md`](docs/PROJECT_BRIEF.md).
