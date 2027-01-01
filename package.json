@@ -1,1 +1,44 @@
-{"author":"sciascillo","build":{"appId":"com.sciascillo.omnibook","files":["src/**/*","package.json"],"nsis":{"allowToChangeInstallationDirectory":true,"oneClick":false},"productName":"Omnibook","win":{"icon":"build/icon.png","target":"nsis"}},"description":"Omnibook — tutti i tuoi account Facebook e Messenger in un'unica app Windows. Una sola finestra, profili isolati.","devDependencies":{"electron":"^31.0.0","electron-builder":"^24.13.3"},"main":"src/main.js","name":"omnibook","private":true,"scripts":{"check":"node --check src/main.js && node --check src/preload.js && node --check src/renderer/app.js","dist":"electron-builder --win","start":"electron ."},"version":"0.1.0"}
+{
+  "author": "sciascillo",
+  "build": {
+    "appId": "com.sciascillo.omnibook",
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "nsis": {
+      "allowToChangeInstallationDirectory": true,
+      "oneClick": false
+    },
+    "productName": "Omnibook",
+    "win": {
+      "icon": "build/icon.png",
+      "target": "nsis"
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "sciascillo",
+        "repo": "Omnibook"
+      }
+    ]
+  },
+  "description": "Omnibook — tutti i tuoi account Facebook e Messenger in un'unica app Windows. Una sola finestra, profili isolati.",
+  "devDependencies": {
+    "electron": "^31.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "main": "src/main.js",
+  "name": "omnibook",
+  "private": true,
+  "scripts": {
+    "check": "node --check src/main.js && node --check src/preload.js && node --check src/renderer/app.js",
+    "dist": "electron-builder --win --publish never",
+    "start": "electron .",
+    "release": "electron-builder --win --publish always"
+  },
+  "version": "0.1.0",
+  "dependencies": {
+    "electron-updater": "^6.1.8"
+  }
+}

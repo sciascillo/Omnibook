@@ -58,6 +58,17 @@ npm run dist     # installer Windows (NSIS) in dist/
 L'installer Windows viene costruito anche dalla GitHub Action
 `.github/workflows/build-windows.yml` (avvio manuale o tag `v*`).
 
+## Aggiornamenti automatici
+
+L'app installata si aggiorna da sola dalle
+[GitHub Release](https://github.com/sciascillo/Omnibook/releases) di questo
+repository: controllo all'avvio e ogni 4 ore, download in background e
+installazione al riavvio (con avviso) o alla chiusura. Dal menu nella tray
+puoi anche forzare «Controlla aggiornamenti». Ogni nuova versione viene
+pubblicata creando un tag `v*` (es. `v0.1.1`): la GitHub Action costruisce
+l'installer e lo allega alla release insieme a `latest.yml`, che è il file
+che l'app consulta per sapere se c'è una versione nuova.
+
 ## Privacy
 
 Le sessioni degli account restano sul tuo computer, in profili Electron
